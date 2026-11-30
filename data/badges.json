@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "2.0.0",
+  "title": "GitHub Profile Achievements Registry",
+  "description": "Comprehensive specifications of official GitHub Profile Badges, tiers, unlock mechanics, and endpoints.",
+  "badges": [
+    {
+      "id": "galaxy-brain",
+      "name": "Galaxy Brain",
+      "category": "Discussions",
+      "description": "Earned by having answers you provided chosen as the accepted answer in GitHub Discussions.",
+      "tiers": [
+        { "tier": "Base", "threshold": 2, "asset": "galaxy-brain-default-9c2c03fd1acf.png" },
+        { "tier": "Bronze", "threshold": 8, "asset": "galaxy-brain-bronze-9c2c03fd1acf.png" },
+        { "tier": "Silver", "threshold": 16, "asset": "galaxy-brain-silver-9c2c03fd1acf.png" },
+        { "tier": "Gold", "threshold": 32, "asset": "galaxy-brain-gold-9c2c03fd1acf.png" }
+      ],
+      "api": {
+        "protocol": "GraphQL",
+        "mutation": "markDiscussionCommentAsAnswer",
+        "target": "DiscussionComment"
+      },
+      "rules": {
+        "self_accepted": false,
+        "discussion_category": "Q&A"
+      }
+    },
+    {
+      "id": "pull-shark",
+      "name": "Pull Shark",
+      "category": "Pull Requests",
+      "description": "Earned by opening and having pull requests merged into a repository's default branch.",
+      "tiers": [
+        { "tier": "Base", "threshold": 2, "asset": "pull-shark-default-498c279a747d.png" },
+        { "tier": "Bronze", "threshold": 16, "asset": "pull-shark-bronze-498c279a747d.png" },
+        { "tier": "Silver", "threshold": 128, "asset": "pull-shark-silver-0643f87ac9fd.png" },
+        { "tier": "Gold", "threshold": 1024, "asset": "pull-shark-gold-7f041b65b630.png" }
+      ],
+      "api": {
+        "protocol": "REST",
+        "endpoints": ["POST /repos/{owner}/{repo}/pulls", "PUT /repos/{owner}/{repo}/pulls/{number}/merge"]
+      },
+      "rules": {
+        "target_branch": "default",
+        "requires_merge": true
+      }
+    },
+    {
+      "id": "pair-extraordinaire",
+      "name": "Pair Extraordinaire",
+      "category": "Collaboration",
+      "description": "Earned by co-authoring a merged pull request using the Git Co-authored-by trailer.",
+      "tiers": [
+        { "tier": "Base", "threshold": 1, "asset": "pair-extraordinaire-default-b08be5968b6b.png" },
+        { "tier": "Bronze", "threshold": 10, "asset": "pair-extraordinaire-bronze-b08be5968b6b.png" },
+        { "tier": "Silver", "threshold": 24, "asset": "pair-extraordinaire-silver-b08be5968b6b.png" },
+        { "tier": "Gold", "threshold": 48, "asset": "pair-extraordinaire-gold-b08be5968b6b.png" }
+      ],
+      "api": {
+        "protocol": "Git Trailer",
+        "format": "Co-authored-by: Name <user-id+username@users.noreply.github.com>"
+      },
+      "rules": {
+        "awarded_to": "co_author",
+        "commit_merged": true
+      }
+    },
+    {
+      "id": "starstruck",
+      "name": "Starstruck",
+      "category": "Community",
+      "description": "Earned by having a public repository that achieves a milestone star count from unique users.",
+      "tiers": [
+        { "tier": "Base", "threshold": 16, "asset": "starstruck-default-b6610abad518.png" },
+        { "tier": "Bronze", "threshold": 128, "asset": "starstruck-bronze-a35e077693cc.png" },
+        { "tier": "Silver", "threshold": 512, "asset": "starstruck-silver-a35e077693cc.png" },
+        { "tier": "Gold", "threshold": 4096, "asset": "starstruck-gold-a35e077693cc.png" }
+      ],
+      "api": {
+        "protocol": "REST",
+        "endpoints": ["PUT /user/starred/{owner}/{repo}"]
+      },
+      "rules": {
+        "unique_accounts": true,
+        "anti_sybil_filters": true
+      }
+    },
+    {
+      "id": "quickdraw",
+      "name": "Quickdraw",
+      "category": "Speed",
+      "description": "Earned by closing an issue or pull request within 5 minutes of its creation.",
+      "tiers": [
+        { "tier": "Default", "threshold": 1, "asset": "quickdraw-default-39c6aec8ff89.png" }
+      ],
+      "api": {
+        "protocol": "REST",
+        "endpoints": ["PATCH /repos/{owner}/{repo}/issues/{number}"]
+      },
+      "rules": {
+        "max_duration_seconds": 300
+      }
+    },
+    {
+      "id": "yolo",
+      "name": "YOLO",
+      "category": "Risk",
+      "description": "Earned by merging a pull request directly without requesting or waiting for code review.",
+      "tiers": [
+        { "tier": "Default", "threshold": 1, "asset": "yolo-default-be0bbff04951.png" }
+      ],
+      "api": {
+        "protocol": "REST",
+        "endpoints": ["PUT /repos/{owner}/{repo}/pulls/{number}/merge"]
+      },
+      "rules": {
+        "review_count": 0
+      }
+    },
+    {
+      "id": "public-sponsor",
+      "name": "Public Sponsor",
+      "category": "Sponsorship",
+      "description": "Earned by actively sponsoring any developer or organization through GitHub Sponsors publicly.",
+      "tiers": [
+        { "tier": "Default", "threshold": 1, "asset": "public-sponsor-default-9fa68986b057.png" }
+      ],
+      "api": {
+        "protocol": "GitHub Sponsors",
+        "url": "https://github.com/sponsors"
+      },
+      "rules": {
+        "privacy": "public"
+      }
+    }
+  ]
+}
