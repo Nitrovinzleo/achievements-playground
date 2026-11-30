@@ -30,6 +30,23 @@ A hands-on toolkit and reference sandbox explaining how GitHub Profile Achieveme
 
 ---
 
+## Tools & Modules
+
+### 🔍 Interactive CLI Tracker
+Inspect any profile's active achievements, tiers, and CDN badge assets:
+
+```bash
+python cli/tracker.py --username YOUR_USERNAME
+```
+
+### 📐 System Architecture & Specs
+For deep-dive documentation on event buses, async worker queues, and anti-bot filters, see [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+
+### 📊 Badges Registry
+Full JSON schema and milestone thresholds are available in [`data/badges.json`](./data/badges.json).
+
+---
+
 ## Obtainable Badges & Tiers
 
 | Visual | Achievement | Tiers | How to Trigger | Scripts |

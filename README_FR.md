@@ -30,6 +30,23 @@ Un guide pratique et une boîte à outils complète pour comprendre le fonctionn
 
 ---
 
+## Outils & Modules
+
+### 🔍 CLI Interactive de Suivi
+Inspectez les succès, paliers débloqués et assets officiels de n'importe quel profil GitHub :
+
+```bash
+python cli/tracker.py --username VOTRE_PSEUDO
+```
+
+### 📐 Spécifications & Architecture Système
+Pour comprendre le fonctionnement interne des files d'attente asynchrones, des webhooks et des filtres anti-abus de GitHub, consultez [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+
+### 📊 Registre des Succès
+Le catalogue JSON complet et les seuils de paliers sont disponibles dans [`data/badges.json`](./data/badges.json).
+
+---
+
 ## Tableau des badges obtenables et paliers
 
 | Visuel | Succès | Paliers | Condition d'obtention | Scripts |
