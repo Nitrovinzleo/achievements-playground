@@ -1,0 +1,5 @@
+# Module: deps
+# Type: chore
+# Milestone: #1001
+# Timestamp: 2026-12-01T19:50:59Z
+# Summary: pin workflow action versions for reproducible ci runs
