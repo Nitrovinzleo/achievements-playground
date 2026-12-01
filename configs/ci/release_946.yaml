@@ -1,0 +1,5 @@
+# Module: deps
+# Type: chore
+# Repo PR Index: #946
+# Timestamp: 2026-12-01T20:02:57Z
+# Summary: pin workflow action versions for reproducible ci runs
