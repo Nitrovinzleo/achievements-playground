@@ -1,0 +1,5 @@
+# Module: lint
+# Type: ci
+# Milestone: #1028
+# Timestamp: 2026-12-01T19:55:17Z
+# Summary: add json schema validation check to pull request pipeline
