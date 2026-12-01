@@ -95,11 +95,11 @@ chmod +x ./scripts/pair-extraordinaire.sh
 
 ---
 
-### 3. Pull Shark
-Crée et fusionne un petit lot de Pull Requests sur `main` en respectant un délai entre chaque appel API.
+### 3. Pull Shark (Lot rapide, Planificateur quotidien & Mode Or)
+Crée et fusionne des Pull Requests sur `main` en respectant un délai de sécurité entre chaque appel API.
 
 ```powershell
-# PowerShell
+# PowerShell (petit lot)
 ./scripts/pull-shark.ps1 -RepoOwner "VOTRE_PSEUDO" -RepoName "VOTRE_REPO" -Token "ghp_xxx" -Count 5
 ```
 
@@ -108,6 +108,13 @@ Crée et fusionne un petit lot de Pull Requests sur `main` en respectant un dél
 chmod +x ./scripts/pull-shark.sh
 ./scripts/pull-shark.sh "VOTRE_PSEUDO" "VOTRE_REPO" "ghp_xxx" 5
 ```
+
+```bash
+# Python 3 (multiplateforme + option Co-authored-by + arrêt auto dès le palier Or)
+python scripts/pull-shark-batch.py --owner "VOTRE_PSEUDO" --repo "VOTRE_REPO" --count 80 --stop-on-gold
+```
+
+Pour automatiser la progression quotidienne vers **Pull Shark Or (1 024 PRs)** avec [`scripts/pull-shark-daily.ps1`](./scripts/pull-shark-daily.ps1) et le Planificateur de tâches Windows, consultez [`docs/AUTOMATION_GUIDE.md`](./docs/AUTOMATION_GUIDE.md).
 
 ---
 

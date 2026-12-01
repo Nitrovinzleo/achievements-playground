@@ -95,11 +95,11 @@ chmod +x ./scripts/pair-extraordinaire.sh
 
 ---
 
-### 3. Pull Shark
-Creates and merges a small batch of lightweight Pull Requests into `main` while respecting API pacing.
+### 3. Pull Shark (Quick Batch, Daily Scheduler & Gold Runner)
+Creates and merges lightweight Pull Requests into `main` while respecting API pacing.
 
 ```powershell
-# PowerShell
+# PowerShell (small batch)
 ./scripts/pull-shark.ps1 -RepoOwner "YOUR_USER" -RepoName "YOUR_REPO" -Token "ghp_xxx" -Count 5
 ```
 
@@ -108,6 +108,13 @@ Creates and merges a small batch of lightweight Pull Requests into `main` while 
 chmod +x ./scripts/pull-shark.sh
 ./scripts/pull-shark.sh "YOUR_USER" "YOUR_REPO" "ghp_xxx" 5
 ```
+
+```bash
+# Python 3 (cross-platform batch + optional Co-authored-by + auto-stop on Gold)
+python scripts/pull-shark-batch.py --owner "YOUR_USER" --repo "YOUR_REPO" --count 80 --stop-on-gold
+```
+
+For automated daily scheduling toward **Pull Shark Gold (1,024 PRs)** using [`scripts/pull-shark-daily.ps1`](./scripts/pull-shark-daily.ps1) and Windows Task Scheduler, see [`docs/AUTOMATION_GUIDE.md`](./docs/AUTOMATION_GUIDE.md).
 
 ---
 
