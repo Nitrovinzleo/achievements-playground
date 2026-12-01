@@ -1,0 +1,5 @@
+# Module: lint
+# Type: ci
+# Repo PR Index: #993
+# Timestamp: 2026-12-01T20:10:20Z
+# Summary: add json schema validation check to pull request pipeline
